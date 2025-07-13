@@ -1,0 +1,17 @@
+# Node modules
+/backend/node_modules
+/frontend/node_modules
+
+# Build output
+/backend/dist
+/frontend/dist
+
+# Env files
+/backend/.env
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+consigna.md
