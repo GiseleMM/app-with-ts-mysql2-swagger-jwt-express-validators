@@ -1,10 +1,18 @@
 import { Request, Response } from "express";
 import { dbconnection } from "../db/conexion";
+import bcryptjs from "bcryptjs";
+import { createUser, deleteUser, IUser, listOneUser, listUsers } from "../models/users.model";
+import { QueryResult } from "mysql2";
 export async function login(req: Request, res: Response) {
     try {
         // get data req
         const { username, password } = req.body;
-        
+        const user = await listOneUser(username) as IUser[];
+        console.log(user);
+        const matches = await bcryptjs.compare(password, user[0].password_hash);
+        if (!matches) return res.status(400).json({ ok: false, message: "Error login ", data: null, error: "invalid credentials" })
+
+        return res.status(200).json({ ok: true, message: "login ok", data:user});
         //
 
     } catch (error) {
@@ -15,11 +23,28 @@ export async function login(req: Request, res: Response) {
 }
 ;
 export async function register(req: Request, res: Response) {
+    try {
+
+        const { username, password } = req.body;// validation
+        // valitation unique userne with database///
+        const hashedPassword = await bcryptjs.hash(password, 10);
+        // console.log("password y hashed Password ",password, hashedPassword);// generete error en console only see
+        const result = await createUser({ username, password_hash: hashedPassword });
+        return res.send(201).json({ ok: true, message: "successfully registered user ", error: null, data: result });
+
+
+    } catch (error) {
+        return res.send(400).json({ ok: false, message: "Error in register", error: error, data: null });
+    }
+
+
+
 
 }
 export async function listAll(req: Request, res: Response) {
     try {
-        const [result] = await dbconnection.query("SELECT * FROM users");
+        // const [result] = await dbconnection.query("SELECT * FROM users");
+        const result = await listUsers();
         return res.status(200).json({ ok: true, message: "Get all", error: null, data: result });
     } catch (error) {
         return res.status(400).json({ ok: false, message: "Error get all ", data: null, error: error })
@@ -29,7 +54,8 @@ export async function listAll(req: Request, res: Response) {
 export async function listOne(req: Request, res: Response) {
     try {
         const username = req.params.username;
-        const [result] = await dbconnection.query("SELECT * FROM users WHERE username=? ;", [username]);
+        // const [result] = await dbconnection.query("SELECT * FROM users WHERE username=? ;", [username]);
+        const result = await listOneUser(username);
         return res.status(200).json({ ok: true, message: "Get One", error: null, data: result });
 
     } catch (error) {
@@ -52,8 +78,8 @@ export async function create(req: Request, res: Response) {
         danger_level INT NOT NULL CHECK (danger_level BETWEEN 0 AND 100),
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE*/
-        const [result] = await dbconnection.query("INSERT INTO users (username,password_hash) VALUES (?,?);", [username, passwordHash]);
-
+        // const [result] = await dbconnection.query("INSERT INTO users (username,password_hash) VALUES (?,?);", [username, passwordHash]);
+        const result = await createUser({ username, password_hash: passwordHash });
         console.log(result);
         return res.status(201).json({ ok: true, message: "Creted resource", data: result, error: null });
 
@@ -67,7 +93,8 @@ export async function create(req: Request, res: Response) {
 export async function destroy(req: Request, res: Response) {
     try {
         const id = req.params.id;
-        const [result] = await dbconnection.query("DELETE FROM users WHERE id=? ;", [id]);
+        // const [result] = await dbconnection.query("DELETE FROM users WHERE id=? ;", [id]);
+        const result = await deleteUser(Number(id));
         return res.status(200).json({ ok: true, message: "DELETE", error: null, data: result });
 
 

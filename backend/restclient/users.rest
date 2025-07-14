@@ -1,13 +1,19 @@
-# POST http://localhost:8888/api/users
-# content-type: application/json
+POST http://localhost:8888/api/users/register
+content-type: application/json
 
-# {
-#     "userId": 1,
-#     "title": "dream 3",
-#     "content":"content-dream3",
-#     "dreamType":3,
-#     "dangerLevel":3
-# }
+{
+    "username": "Thomas",
+    "password":"test"
+}
+
+###
+POST http://localhost:8888/api/users/login
+content-type: application/json
+
+{
+    "username": "Thomas",
+    "password":"test"
+}
 
 ###
 
