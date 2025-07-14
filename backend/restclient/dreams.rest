@@ -1,0 +1,24 @@
+POST http://localhost:8888/api/dreams
+content-type: application/json
+
+{
+    "userId": 1,
+    "title": "dream 3",
+    "content":"content-dream3",
+    "dreamType":3,
+    "dangerLevel":3
+}
+
+###
+
+GET http://localhost:8888/api/dreams
+
+
+###
+
+GET http://localhost:8888/api/dreams/1
+
+
+###
+
+DELETE http://localhost:8888/api/dreams/1
