@@ -2,11 +2,11 @@ POST http://localhost:8888/api/dreams
 content-type: application/json
 
 {
-    "userId": 1,
-    "title": "dream 3",
-    "content":"content-dream3",
-    "dreamType":3,
-    "dangerLevel":3
+    "userId": 2,
+    "title": "dream 5",
+    "content":"content-dream5",
+    "dreamType":1,
+    "dangerLevel":5
 }
 
 ###
@@ -16,9 +16,9 @@ GET http://localhost:8888/api/dreams
 
 ###
 
-GET http://localhost:8888/api/dreams/1
+GET http://localhost:8888/api/dreams/2
 
 
 ###
 
-DELETE http://localhost:8888/api/dreams/1
+DELETE http://localhost:8888/api/dreams/4
