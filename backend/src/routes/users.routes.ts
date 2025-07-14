@@ -1,6 +1,6 @@
 
 import express from "express";
-import { create, destroy, listAll, listOne, login, register } from "../controllers/users.controller";
+import {  destroy, listAll, listOne, login, register } from "../controllers/users.controller";
 
 export function configUsersRoutes (router:express.Router){
     // no use that only login and register

@@ -1,8 +1,9 @@
 import { Request, Response } from "express";
-import { dbconnection } from "../db/conexion";
 import bcryptjs from "bcryptjs";
 import { createUser, deleteUser, IUser, listOneUser, listUsers } from "../models/users.model";
-import { QueryResult } from "mysql2";
+
+import jsonwebtoken from "jsonwebtoken";
+import { JWT_SECRET } from "../config/confing";
 export async function login(req: Request, res: Response) {
     try {
         // get data req
@@ -12,8 +13,11 @@ export async function login(req: Request, res: Response) {
         const matches = await bcryptjs.compare(password, user[0].password_hash);
         if (!matches) return res.status(400).json({ ok: false, message: "Error login ", data: null, error: "invalid credentials" })
 
-        return res.status(200).json({ ok: true, message: "login ok", data:user});
-        //
+            //create token
+          const  token=jsonwebtoken.sign({...user[0]},`${JWT_SECRET}`);// no possible  undefided  for that reason-->`` 
+          console.log(token);
+        return res.status(200).json({ ok: true, message: "login ok", data:user,token});
+        
 
     } catch (error) {
         res.status(400).json({ ok: false, message: "Error login ", data: null, error: error })
@@ -63,33 +67,33 @@ export async function listOne(req: Request, res: Response) {
     }
 
 }
-export async function create(req: Request, res: Response) {
-    try {
-        console.log(req.body);
-        const { username, passwordHash } = req.body;//USERNAME UNIQUE
+// export async function create(req: Request, res: Response) {
+//     try {
+//         console.log(req.body);
+//         const { username, passwordHash } = req.body;//USERNAME UNIQUE
 
-        if (!username || !passwordHash) return res.status(400).json("input invalid");// improve validation
-        /* dreams (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        user_id INT NOT NULL,
-        title VARCHAR(100) NOT NULL,
-        content TEXT NOT NULL,
-        dream_type ENUM('Lúcido', 'Pesadilla', 'Abstracto', 'Feliz') NOT NULL,
-        danger_level INT NOT NULL CHECK (danger_level BETWEEN 0 AND 100),
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE*/
-        // const [result] = await dbconnection.query("INSERT INTO users (username,password_hash) VALUES (?,?);", [username, passwordHash]);
-        const result = await createUser({ username, password_hash: passwordHash });
-        console.log(result);
-        return res.status(201).json({ ok: true, message: "Creted resource", data: result, error: null });
+//         if (!username || !passwordHash) return res.status(400).json("input invalid");// improve validation
+//         /* dreams (
+//         id INT AUTO_INCREMENT PRIMARY KEY,
+//         user_id INT NOT NULL,
+//         title VARCHAR(100) NOT NULL,
+//         content TEXT NOT NULL,
+//         dream_type ENUM('Lúcido', 'Pesadilla', 'Abstracto', 'Feliz') NOT NULL,
+//         danger_level INT NOT NULL CHECK (danger_level BETWEEN 0 AND 100),
+//         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+//         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE*/
+//         // const [result] = await dbconnection.query("INSERT INTO users (username,password_hash) VALUES (?,?);", [username, passwordHash]);
+//         const result = await createUser({ username, password_hash: passwordHash });
+//         console.log(result);
+//         return res.status(201).json({ ok: true, message: "Creted resource", data: result, error: null });
 
-    } catch (error) {
-        console.log(error)
-        res.status(400).json({ ok: false, message: "Not created resource", data: null, error: error })
-    }
+//     } catch (error) {
+//         console.log(error)
+//         res.status(400).json({ ok: false, message: "Not created resource", data: null, error: error })
+//     }
 
 
-}
+// }
 export async function destroy(req: Request, res: Response) {
     try {
         const id = req.params.id;
