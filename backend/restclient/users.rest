@@ -3,7 +3,15 @@ content-type: application/json
 
 {
     "username": "Thomas",
-    "password":"test"
+     "password":"test"
+}
+
+###
+POST http://localhost:8888/api/users/register
+content-type: application/json
+
+{
+    "username": "Thomas"
 }
 
 ###

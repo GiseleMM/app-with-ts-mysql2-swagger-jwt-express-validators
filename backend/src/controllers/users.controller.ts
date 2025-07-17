@@ -8,22 +8,23 @@ export async function login(req: Request, res: Response) {
     try {
         // get data req
         const { username, password } = req.body;
-        const user = await listOneUser(username) as IUser[];
-        console.log(user);
-        const matches = await bcryptjs.compare(password, user[0].password_hash);
+        // const user = await listOneUser(username) as IUser[];
+        const user = (res as any).user;
+
+        console.log("login>>>>",user);
+        if (user == null) return res.status(400).json({ ok: false, message: "user not exist", data: null, error: user });
+
+        const matches = await bcryptjs.compare(password, user.password_hash);
         if (!matches) return res.status(400).json({ ok: false, message: "Error login ", data: null, error: "invalid credentials" })
 
-            //create token
-          const  token=jsonwebtoken.sign({...user[0]},`${JWT_SECRET}`);// no possible  undefided  for that reason-->`` 
-          console.log(token);
-        return res.status(200).json({ ok: true, message: "login ok", data:user,token});
-        
+        //create token
+        const token = jsonwebtoken.sign({ ...user[0] }, `${JWT_SECRET}`);// no possible  undefided  for that reason-->`` 
+        console.log(token);
+        return res.status(200).json({ ok: true, message: "login ok", data: user, token });
 
     } catch (error) {
         res.status(400).json({ ok: false, message: "Error login ", data: null, error: error })
     }
-
-
 }
 ;
 export async function register(req: Request, res: Response) {
