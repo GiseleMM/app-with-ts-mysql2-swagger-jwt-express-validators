@@ -3,8 +3,8 @@ import { listOneDream } from "../models/dreams.model";
 
 export async function dreamExist(req:Request,res:Response,next:NextFunction) {
     try {
-        const {id}=req.body;
-    
+        const {id}=req.params;
+        
         const result=await listOneDream(Number(id));
         (res as any).dream=result;
         next();

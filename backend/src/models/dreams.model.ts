@@ -13,7 +13,12 @@ export interface IDream {
     created_at?: any//o date
 
 }
-export async function createDream(idream: IDream) {
+/**
+ * 
+ * @param idream 
+ * @returns insertId
+ */
+export async function createDream(idream: IDream) :Promise<number>{
     const [result] = await dbconnection.query("INSERT INTO dreams (user_id,title,content,dream_type,danger_level) VALUES (?,?,?,?,?);",
         [idream.user_id,
         idream.title,
@@ -21,14 +26,23 @@ export async function createDream(idream: IDream) {
         idream.dream_type,
         idream.danger_level])
 
-    return result;
+        console.log("Model---->>>" ,result["insertId"]);
+    return result["insertId"];
 }
-export async function listDreams()
+/**
+ * 
+ * @returns IDream[] array de objetos Idream
+ */
+export async function listDreams():Promise<IDream[]>
 {
       const [result] = await dbconnection.query("SELECT * FROM dreams");
-      return result;
+      return result as IDream[];
 }
-
+/**
+ * 
+ * @param id 
+ * @returns Idream object | null
+ */
 export async function listOneDream(id:number):Promise<IDream| null>
 {
       const [result] = await dbconnection.query("SELECT * FROM dreams WHERE id=?",[id]);
@@ -36,8 +50,13 @@ export async function listOneDream(id:number):Promise<IDream| null>
 }
 
 
-export async function deleteDream(id:number)
+/**
+ * 
+ * @param id 
+ * @returns affectedRows number
+ */
+export async function deleteDream(id:number):Promise<number>
 {
       const [result] = await dbconnection.query("DELETE FROM dreams WHERE id=? ;",[id]);
-      return result;
+      return result["affectedRows"];
 }

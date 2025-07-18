@@ -52,27 +52,27 @@ export const schemaDream: Schema = {
             errorMessage: "content empty invalid"
         }
     },
-    dream_type: {
-        escape: true,
-        trim: true,
-        isInt: {
-            options: { min: 1, max: 4 },
-            errorMessage: "dream_type is not abstracto | lúcido | pesadilla | feliz"
-        }
-    },
-    danger_level: {
-        escape: true,
-        trim: true,
-        notEmpty: { errorMessage: "danger_level not empty" },
-        isInt: {
-            options: {
-                min: 1,
-                max: 100
-            },
-            errorMessage: "danger_level not integer min 1 max 100"
-        },
+    // dream_type: {
+    //     escape: true,
+    //     trim: true,
+    //     isInt: {
+    //         options: { min: 1, max: 4 },
+    //         errorMessage: "dream_type is not abstracto | lúcido | pesadilla | feliz"
+    //     }
+    // },
+    // danger_level: {
+    //     escape: true,
+    //     trim: true,
+    //     notEmpty: { errorMessage: "danger_level not empty" },
+    //     isInt: {
+    //         options: {
+    //             min: 1,
+    //             max: 100
+    //         },
+    //         errorMessage: "danger_level not integer min 1 max 100"
+    //     },
 
 
 
-    }
+    // }
 }

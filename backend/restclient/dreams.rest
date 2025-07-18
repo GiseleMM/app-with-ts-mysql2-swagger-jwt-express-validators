@@ -2,18 +2,17 @@ POST http://localhost:8888/api/dreams
 content-type: application/json
 
 {
-    "user_id": 2,
-    "title": "dream 5",
-    "content":"content-dream5",
-    "dream_type":1,
-    "danger_level":5
+    "user_id": 3,
+    "title": "dream 12",
+    "content":"content-dream12",
+    "dream_type":4,
+    "danger_level":50
 }
 
 ###
 
 GET http://localhost:8888/api/dreams
-
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcm5hbWUiOiJUaG9tYXMiLCJwYXNzd29yZF9oYXNoIjoiJDJiJDEwJGZZZ0xjaExqdmVDd0dHV2ZqcGhYQi5XaEJMNkFEaGVDQ0Z2WVgvdjNqRTl5N2V4b3dLaDZXIiwiY3JlYXRlZF9hdCI6IjIwMjUtMDctMTRUMTg6NDE6MTguMDAwWiIsImlhdCI6MTc1Mjg2MTUxMSwiZXhwIjoxNzUyOTQ3OTExfQ.rABMD2P-upaZS3Y_yZbTMjyD1EU385CiQkF__dCPOG0
 ###
 
 GET http://localhost:8888/api/dreams/2
@@ -21,4 +20,4 @@ GET http://localhost:8888/api/dreams/2
 
 ###
 
-DELETE http://localhost:8888/api/dreams/4
+DELETE http://localhost:8888/api/dreams/8

@@ -23,7 +23,7 @@ export function configUsersRoutes(router: express.Router) {
         validationRequest,userExist,
         login);
 
-    router.get("/users/:id", destroy);
+    router.get("/users/:id",userExist, destroy);
 
 
 }

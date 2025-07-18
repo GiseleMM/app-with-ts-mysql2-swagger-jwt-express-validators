@@ -4,21 +4,28 @@ import { checkSchema } from "express-validator";
 import { idParamsSchema, schemaDream } from "../validations/dream.schema";
 import { validationRequest } from "../middlewares/validationRequest.middleware";
 import { dreamExist } from "../middlewares/dreamExist.middleware";
+import { verifyToken } from "../middlewares/verifyToken.middleware";
 
 export function configDreamsRoutes(router: express.Router) {
-    router.get("/dreams", listAll);
+
+    router.get("/dreams",
+        verifyToken,
+         listAll);
 
     router.get("/dreams/:id",
+        verifyToken,
         checkSchema(idParamsSchema),
         validationRequest,
         dreamExist, listOne);
 
     router.post("/dreams",
+        verifyToken,
         checkSchema(schemaDream),
         validationRequest,
         create);
         
     router.delete("/dreams/:id",
+        verifyToken,
         checkSchema(idParamsSchema),
         validationRequest,
         dreamExist,

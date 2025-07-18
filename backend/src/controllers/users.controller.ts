@@ -18,8 +18,8 @@ export async function login(req: Request, res: Response) {
         if (!matches) return res.status(400).json({ ok: false, message: "Error login ", data: null, error: "invalid credentials" })
 
         //create token
-        const token = jsonwebtoken.sign({ ...user[0] }, `${JWT_SECRET}`);// no possible  undefided  for that reason-->`` 
-        console.log(token);
+        const token = jsonwebtoken.sign({ ...user }, `${JWT_SECRET}`,{expiresIn:"1d"});// no possible  undefided  for that reason-->`` 
+        console.log("Creo token--->",token);
         return res.status(200).json({ ok: true, message: "login ok", data: user, token });
 
     } catch (error) {
