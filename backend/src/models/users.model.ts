@@ -17,9 +17,15 @@ export async function listUsers() {
     return result;
 }
 
-export async function listOneUser(username: string) {
+export async function listOneUser(username: string):Promise<IUser|null> {
      const [result] = await dbconnection.query("SELECT * FROM users WHERE username=? ;", [username]);
-    return result;
+    // return result;
+    return result[0]? result[0]:null;
+}
+
+export async function listOneUserId(id: string) :Promise<IUser|null>{
+     const [result] = await dbconnection.query("SELECT * FROM users WHERE id=? ;", [id]);
+   return result[0]?result[0] : null;
 }
 
 

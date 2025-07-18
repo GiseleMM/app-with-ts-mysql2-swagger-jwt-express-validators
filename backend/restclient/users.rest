@@ -22,6 +22,16 @@ content-type: application/json
     "username": "Thomas",
     "password":"test"
 }
+###
+#username exist
+POST http://localhost:8888/api/users/register
+content-type: application/json
+
+{
+    "username": "Thomas",
+    "password":"lala"
+}
+
 
 ###
 

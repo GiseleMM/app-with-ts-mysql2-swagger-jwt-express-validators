@@ -2,11 +2,11 @@ POST http://localhost:8888/api/dreams
 content-type: application/json
 
 {
-    "userId": 2,
+    "user_id": 2,
     "title": "dream 5",
     "content":"content-dream5",
-    "dreamType":1,
-    "dangerLevel":5
+    "dream_type":1,
+    "danger_level":5
 }
 
 ###

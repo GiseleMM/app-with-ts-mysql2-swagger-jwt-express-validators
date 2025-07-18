@@ -31,15 +31,18 @@ export async function register(req: Request, res: Response) {
     try {
 
         const { username, password } = req.body;// validation
+        const userExit=(res as any).user;//if is null so username not register
+        console.log("register>>>>",userExit);
+        if(userExit!=null) return res.status(400).json({ok:false,message :"username already exist",error:"username exist",data:null})
         // valitation unique userne with database///
         const hashedPassword = await bcryptjs.hash(password, 10);
         // console.log("password y hashed Password ",password, hashedPassword);// generete error en console only see
         const result = await createUser({ username, password_hash: hashedPassword });
-        return res.send(201).json({ ok: true, message: "successfully registered user ", error: null, data: result });
+        return res.status(201).json({ ok: true, message: "successfully registered user ", error: null, data: result });
 
 
     } catch (error) {
-        return res.send(400).json({ ok: false, message: "Error in register", error: error, data: null });
+        return res.status(400).json({ ok: false, message: "Error in register", error: error, data: null });
     }
 
 
