@@ -20,10 +20,12 @@ export function configUsersRoutes(router: express.Router) {
 
     router.post("/users/login",
         checkSchema(schemaUser),
-        validationRequest,userExist,
+        validationRequest,
+        userExist,
         login);
 
-    router.get("/users/:id",userExist, destroy);
-
+    router.delete("/users/:id",
+        userExist,
+         destroy);
 
 }

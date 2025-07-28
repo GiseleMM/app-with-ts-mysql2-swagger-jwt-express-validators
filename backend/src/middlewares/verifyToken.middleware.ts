@@ -7,12 +7,14 @@ export function verifyToken(req: Request, res: Response, next: NextFunction) {
     // get token of header req
     // remove "bearer " 
     // JWT.verify
-    try {
+        console.log("MIDDLEWARE VERIFY TOKEN---->",req.headers["authorization"]);
 
-        const token = req.headers["authorization"]?.split("Bearer ");
+    try {
+        
+        const token = req.headers["authorization"]?.split("Bearer ").pop();
         console.log("Token >>>>>>", token);
-        if (token && [token[1]]) {
-            const decoded = jsonwebtoken.verify(token[1], `${JWT_SECRET}`);
+        if (token) {
+            const decoded = jsonwebtoken.verify(token, `${JWT_SECRET}`);
             (res as any).token = decoded;
             next();
         }

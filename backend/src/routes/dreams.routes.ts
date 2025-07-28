@@ -8,15 +8,35 @@ import { verifyToken } from "../middlewares/verifyToken.middleware";
 
 export function configDreamsRoutes(router: express.Router) {
 
+
+
+    /**
+    * @openapi
+    * /dreams:
+    *   get:
+    *     summary: get all dreams
+    *     responses:
+    *       200:
+    *         description: {data}
+    *         content:
+    *           application/json:
+    *             schema:
+    *               type: array
+    *               items:
+    *                 $ref: '#/components/schemas/Dream'
+    *       400:
+    *         description: error
+    *         content:
+    *           application/json:
+    *             schema:
+    *               type: object
+    
+    */
     router.get("/dreams",
         verifyToken,
-         listAll);
+        listAll);
 
-    router.get("/dreams/:id",
-        verifyToken,
-        checkSchema(idParamsSchema),
-        validationRequest,
-        dreamExist, listOne);
+
 
     router.post("/dreams",
         verifyToken,
@@ -24,6 +44,13 @@ export function configDreamsRoutes(router: express.Router) {
         validationRequest,
         create);
         
+    router.get("/dreams/:id",
+        verifyToken,
+        checkSchema(idParamsSchema),
+        validationRequest,
+        dreamExist, 
+        listOne);
+
     router.delete("/dreams/:id",
         verifyToken,
         checkSchema(idParamsSchema),

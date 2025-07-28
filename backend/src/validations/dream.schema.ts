@@ -11,6 +11,7 @@ export const idParamsSchema: Schema = {
         notEmpty: {
             errorMessage: 'id is required',
         },
+        toInt:true,
     }
 };
 
@@ -19,7 +20,7 @@ export const schemaDream: Schema = {
         escape: true,
         trim: true,
         notEmpty: { errorMessage: "user_id empty invalid" },
-        isNumeric: { errorMessage: "user id interger" },
+        isNumeric: { errorMessage: "user_id interger" },
         custom:
         {
             options: async (value) => {
@@ -28,12 +29,12 @@ export const schemaDream: Schema = {
 
                 if (!result) {
                     // <- Esto depende de qué retorna tu función listOneUserId
-                    throw new Error("User id no exist");
+                    throw new Error("User_id no exist");
                 }
 
                 return true;
             },
-            errorMessage: "User id no exist"
+            errorMessage: "User_id no exist"
         }
     },
     title: {

@@ -20,4 +20,4 @@ GET http://localhost:8888/api/dreams/2
 
 ###
 
-DELETE http://localhost:8888/api/dreams/8
+DELETE http://localhost:8888/api/dreams/18

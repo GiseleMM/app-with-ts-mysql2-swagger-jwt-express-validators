@@ -5,7 +5,7 @@ import { listOneUser } from "../models/users.model";
 export async function userExist(req: Request, res: Response, next: NextFunction) {
     try {
         const { username, password } = req.body;
-        console.log("middleware user Exit", username,password);
+        console.log("MIDDLEWARE USERExit--------->", username,password);
     
         //conection to the database
         const result = await listOneUser(username);
@@ -25,7 +25,7 @@ export async function userExist(req: Request, res: Response, next: NextFunction)
 
     } catch (error) {
         console.log(error);
-        res.status(500).json({ ok: false, message: "Error in userExit middleware", data: null, error: "Middleware userExit " });
+        res.status(500).json({ ok: false, message: "Error in userExit middleware", data: null, error: {error} });
     }
 
 }

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { dbconnection } from "../db/conexion";
+
 import { createDream, deleteDream, listDreams } from "../models/dreams.model";
 import { ClassifyDream } from "../services/dreamType.service";
 export async function listAll(req: Request, res: Response) {
@@ -7,33 +7,37 @@ export async function listAll(req: Request, res: Response) {
         // const [result] = await dbconnection.query("SELECT * FROM dreams");
 
         const result = await listDreams();
+
         const token = (res as any).token;// get id user for filter dreams
         console.log("in list all>>>", token);
-        const resultFilterByUserId = result.filter(dream => dream.user_id == token.id);
 
-        return res.status(200).json({ ok: true, message: "Get all", error: null, data: resultFilterByUserId });
+        if (!token) {
+            return res.status(401).json({ ok: false, message: "without token for list all", error: null, data: null });
+
+        }
+
+        const resultFilterByUserId = result.filter(dream => dream.user_id == token.id);
+        return res.status(200).json({ ok: true, message: "Get all dream user", error: null, data: resultFilterByUserId });
+
     } catch (error) {
-        return res.status(400).json({ ok: false, message: "", data: null, error: error })
+        return res.status(400).json({ ok: false, message: "failed to list all ", data: null, error: error })
     }
 
 }
 export async function listOne(req: Request, res: Response) {
     try {
-        // const id=req.params.id;
-        // // const [result] = await dbconnection.query("SELECT * FROM dreams WHERE id=? ;",[id]);
-        // const result=await listOneDream(Number(id));//VALIDATE
 
 
         const dreamExist = (res as any).dream;// get middleware dreamExist
-        const token = (res as any).token;// get id user for filter dreams
-        console.log("in list all>>>", token);
+        if (dreamExist == null) return res.status(400).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
 
+        //TEST WITHOUT TOKEN
+        const token = (res as any).token;// get id user for filter dreams
+        console.log("in list ONE>>>", token);
         if (dreamExist.user_id != token.user_id) return res.status(401).json({ ok: false, message: "not own", error: "not awn", data: null })
 
-        if (dreamExist == null) return res.status(400).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
-        // const [result] = await dbconnection.query("DELETE FROM dreams WHERE id=? ;",[id]);
-        // const result =await deleteDream(Number(id));
-        return res.status(200).json({ ok: true, message: "Get One", error: null, data: dreamExist });
+      
+        return res.status(200).json({ ok: true, message: "successfuly get one", error: null, data: dreamExist });
 
     } catch (error) {
         return res.status(400).json({ ok: false, message: "", data: null, error: error })
@@ -42,14 +46,16 @@ export async function listOne(req: Request, res: Response) {
 }
 export async function create(req: Request, res: Response) {
     try {
-         // get middleware dreamExist
-        const token = (res as any).token;
+        // get middleware dreamExist
+        const token = (res as any).token; //If you don't have the token, you won't get here.
+        if (!token) {
+            return res.status(401).json({ ok: false, message: "Not created resource without authorization", data: null, error: null })
 
-        // const { user_id, title, content,dream_type,danger_level} = req.body;//remove danger y  type because does it classifyDream fucntion
+        }
 
-        const { user_id, title, content} = req.body;
-        const {dream_type,danger_level}=ClassifyDream(content);
-        
+        const { user_id, title, content } = req.body;
+        const { dream_type, danger_level } = ClassifyDream(content);
+
 
         const result = await createDream({ title, content: content, danger_level, dream_type, user_id })
 
@@ -65,15 +71,12 @@ export async function create(req: Request, res: Response) {
 }
 export async function destroy(req: Request, res: Response) {
     try {
-        //   const id=req.params.id;
+     
         const dreamExist = (res as any).dream;
-       
-        const token = (res as any).token;
-        if(dreamExist.user_id!=token.id)return res.status(401).json({ok:false,error:"Not authorized",message:"Not authorized",data:null})
-
         if (dreamExist == null) return res.status(400).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
-        // const [result] = await dbconnection.query("DELETE FROM dreams WHERE id=? ;",[id]);
-        // const result =await deleteDream(Number(id));
+
+        const token = (res as any).token;
+        if (dreamExist.user_id != token.id) return res.status(401).json({ ok: false, error: "Not authorized", message: "Not authorized", data: null })
 
         const result = await deleteDream(dreamExist.id);
 
