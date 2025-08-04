@@ -36,3 +36,19 @@ export async function fetchNewDream(token: string, dream: Dream): Promise<IRespo
         return { ok: false, message: "Failed connection to database in new dream", data: null, error };
     }
 }
+export async function fetchDeleteDream(token: string, dreamId: number): Promise<IResponse> {
+
+    const options = {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token,
+        }
+    };
+    try {
+        const result = await fetch(API_DREAM+"/"+dreamId, options);
+        return await result.json();
+    } catch (error) {
+        return { ok: false, message: "Failed connection to database in delete dream", data: null, error };
+    }
+}

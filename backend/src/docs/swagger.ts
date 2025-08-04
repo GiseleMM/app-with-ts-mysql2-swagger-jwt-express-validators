@@ -9,6 +9,16 @@ const definition: OAS3Definition = {
         { url: `http://localhost:${process.env.API_PORT}/api` }
     ],
     components: {
+        Response:
+        {
+            type: "object",
+            properties: {
+                ok: { type: "boolean" },
+                data: { type: "object" }, // puedes sobreescribir en cada ruta con allOf
+                error: { type: ["string", "null"] },
+                message: { type: "string" }
+            }
+        },
         securitySchemes: { bearerAuth: { type: "http", scheme: "bearer" } },
         schemas:
         {
@@ -23,14 +33,14 @@ const definition: OAS3Definition = {
                     dream_type: { type: "integer" }
                 }
             },
-                User: {
+            User: {
                 type: "object",
                 required: ["username", "password"],
                 properties: {
                     id: { type: "integer" },
                     username: { type: "string" },
                     password: { type: "string" },
-                   
+
                 }
             },
 
@@ -40,6 +50,7 @@ const definition: OAS3Definition = {
 const options: OAS3Options = {
     swaggerDefinition: definition,
     apis: ["./src/routes/*.ts"]
+    // apis:[".test.yml"]
 }
 
 export default swaggerJSDoc(options);

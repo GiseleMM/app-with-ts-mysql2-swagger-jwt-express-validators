@@ -1,7 +1,8 @@
 import { showForm, showHome } from "../dom.js";
 import { isLogin, logout } from "../session.js";
+import { deleteDreamHandler } from "./submit.handler.js";
 
-export function navigationHandler(target: Element, routerOutlet: HTMLDivElement) {
+export async function navigationHandler(target: Element, routerOutlet: HTMLDivElement) {
     console.log("Navigation handler--------------------------");
     const isLoginUser = isLogin();
     console.log(isLoginUser);
@@ -38,6 +39,10 @@ export function navigationHandler(target: Element, routerOutlet: HTMLDivElement)
 
     if (target.matches("#button-new-dream")) {
         showForm(routerOutlet, "dream");
+        return;
+    }
+    if (target.matches(".span-delete")) {
+        await deleteDreamHandler(target, routerOutlet)
         return;
     }
 

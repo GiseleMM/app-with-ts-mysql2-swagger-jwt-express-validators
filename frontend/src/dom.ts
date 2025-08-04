@@ -64,6 +64,7 @@ const reversed=dreams.toReversed();
         <p class="card-text">${dream.content}</p>
         <span class="badge text-bg-secondary">type: ${dream.dream_type}</span>
         <span class="badge text-bg-secondary">level: ${dream.danger_level}</span>
+        <span class="badge text-bg-danger span-delete" id="${dream.id}">Eliminar </span>
 
       </div>
     </div>

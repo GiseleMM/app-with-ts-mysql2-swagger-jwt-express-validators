@@ -1,6 +1,6 @@
 
 import { changeLogInOut, showCards, showMessage, showForm } from "../dom.js";
-import { fetchListDreams, fetchNewDream } from "../fetch/fetchDreams.js";
+import { fetchDeleteDream, fetchListDreams, fetchNewDream } from "../fetch/fetchDreams.js";
 import { fetchRegisterUser, fetchLoginUser } from "../fetch/fetchUsers.js";
 import { Dream } from "../models/dream.interface.js";
 import { User } from "../models/user.interface.js";
@@ -73,13 +73,13 @@ export async function submitHandler(target: Element, routerOutlet: HTMLDivElemen
 
     if (target.matches("#form-dream")) {
 
-        console.log("form-dream --> target",target);
+        console.log("form-dream --> target", target);
 
         const { content, title } = getDataFormDream();
         if (content.trim() == "" || title.trim() == "") return;
         const userJson = getUserLocalStorage();
-        console.log("get user local storage",userJson);
-        if (!userJson || !(JSON.parse(userJson) as User))  {
+        console.log("get user local storage", userJson);
+        if (!userJson || !(JSON.parse(userJson) as User)) {
             showMessage(routerOutlet, "Error in new dream", "Failed")
             return;
         }
@@ -107,7 +107,24 @@ export async function submitHandler(target: Element, routerOutlet: HTMLDivElemen
 
 };
 
+export async function deleteDreamHandler(target: Element, routerOutlet: HTMLDivElement) {
+    const id = target.id;
 
+    console.log(id);
+    const token = getTokenLocalStorage();
+    if (!token) {
+        showMessage(routerOutlet, "Failed delete dream without authorization", "Error");
+        return;
+    }
+    const result = await fetchDeleteDream(token, Number(id));
+    if (!result.ok) {
+        showMessage(routerOutlet, "Failed delete dream", "Error");
+        return;
+    }
+    const { data } = await fetchListDreams(token);
+    showCards(routerOutlet, data);
+
+}
 
 
 

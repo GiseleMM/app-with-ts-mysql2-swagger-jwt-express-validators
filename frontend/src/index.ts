@@ -7,10 +7,10 @@ window.addEventListener("DOMContentLoaded", () => {
     const routerOutlet = <HTMLDivElement>document.querySelector("#routerOutlet");
 
     // Registrar el listener de navegación
-    document.addEventListener("click", (event: Event) => {
+    document.addEventListener("click", async(event: Event) => {
         const target = event.target as Element;
         console.log(target);
-        navigationHandler(target, routerOutlet);
+        await navigationHandler(target, routerOutlet);
     });
 
     // Registrar el listener de submit UNA SOLA VEZ

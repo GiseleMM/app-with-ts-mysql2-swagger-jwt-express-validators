@@ -20,7 +20,7 @@ export async function listAll(req: Request, res: Response) {
         return res.status(200).json({ ok: true, message: "Get all dream user", error: null, data: resultFilterByUserId });
 
     } catch (error) {
-        return res.status(400).json({ ok: false, message: "failed to list all ", data: null, error: error })
+        return res.status(500).json({ ok: false, message: "failed to list all ", data: null, error: error })
     }
 
 }
@@ -29,7 +29,7 @@ export async function listOne(req: Request, res: Response) {
 
 
         const dreamExist = (res as any).dream;// get middleware dreamExist
-        if (dreamExist == null) return res.status(400).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
+        if (dreamExist == null) return res.status(404).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
 
         //TEST WITHOUT TOKEN
         const token = (res as any).token;// get id user for filter dreams
@@ -40,7 +40,7 @@ export async function listOne(req: Request, res: Response) {
         return res.status(200).json({ ok: true, message: "successfuly get one", error: null, data: dreamExist });
 
     } catch (error) {
-        return res.status(400).json({ ok: false, message: "", data: null, error: error })
+        return res.status(500).json({ ok: false, message: "", data: null, error: error })
     }
 
 }
@@ -64,7 +64,7 @@ export async function create(req: Request, res: Response) {
 
     } catch (error) {
         console.log(error)
-        res.status(400).json({ ok: false, message: "Not created resource", data: null, error: error })
+        res.status(500).json({ ok: false, message: "Not created resource", data: null, error: error })
     }
 
 
@@ -73,7 +73,7 @@ export async function destroy(req: Request, res: Response) {
     try {
      
         const dreamExist = (res as any).dream;
-        if (dreamExist == null) return res.status(400).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
+        if (dreamExist == null) return res.status(404).json({ ok: false, message: "dream id not exist", error: "dream id not found", data: null })
 
         const token = (res as any).token;
         if (dreamExist.user_id != token.id) return res.status(401).json({ ok: false, error: "Not authorized", message: "Not authorized", data: null })
@@ -84,6 +84,6 @@ export async function destroy(req: Request, res: Response) {
 
 
     } catch (error) {
-        return res.status(400).json({ ok: false, message: "", data: null, error: error })
+        return res.status(500).json({ ok: false, message: "", data: null, error: error })
     }
 }
